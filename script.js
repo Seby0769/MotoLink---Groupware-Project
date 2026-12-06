@@ -174,4 +174,121 @@ if (editProfileBtn && editProfileForm) {
         editProfileForm.hidden = true;
     });
 }
+const publishBtn = document.querySelector(".publish-btn");
+const postContent = document.querySelector("#post-content");
+const communityFeed = document.querySelector("#community-feed");
 
+if (publishBtn && postContent && communityFeed) {
+    publishBtn.addEventListener("click", function() {
+        const content = postContent.value.trim();
+
+if (content === "" && imagePreview.hidden) {
+            alert("Scrie ceva înainte de a publica!");
+            return;
+        }
+
+        const post = document.createElement("div");
+        post.classList.add("community-post");
+
+        post.innerHTML = `
+            <div class="post-header">
+                <i data-lucide="circle-user-round"></i>
+                <div>
+                    <h3>Rareș</h3>
+                    <span>Chiar acum</span>
+                </div>
+            </div>
+
+            <p class="post-text"></p>
+
+            <div class="post-interactions">
+                <button type="button" class="like-btn">
+                    <i data-lucide="heart"></i>
+                    0
+                </button>
+
+                <button type="button" class="comment-btn">
+                    <i data-lucide="message-circle"></i>
+                    Comentează
+                </button>
+            </div>
+        `;
+
+        post.querySelector(".post-text").textContent = content;
+        if (!imagePreview.hidden) {
+    const image = document.createElement("img");
+
+    image.src = imagePreview.src;
+    image.classList.add("post-photo");
+
+    post.querySelector(".post-text").after(image);
+}
+        communityFeed.prepend(post);
+        postContent.value = "";
+        postImage.value = "";
+        imagePreview.hidden = true;
+        imagePreview.removeAttribute("src");
+
+        lucide.createIcons();
+    });
+    if (communityFeed) {
+    communityFeed.addEventListener("click", function(event) {
+        const likeBtn = event.target.closest(".like-btn");
+
+        if (likeBtn) {
+            likeBtn.classList.toggle("liked");
+
+            if (likeBtn.classList.contains("liked")) {
+                likeBtn.innerHTML = '<i data-lucide="heart"></i> 1';
+            } else {
+                likeBtn.innerHTML = '<i data-lucide="heart"></i> 0';
+            }
+
+            lucide.createIcons();
+        }
+    });
+}
+if (communityFeed) {
+    communityFeed.addEventListener("click", function(event) {
+        const commentBtn = event.target.closest(".comment-btn");
+
+        if (commentBtn) {
+            const post = commentBtn.closest(".community-post");
+            const text = prompt("Scrie un comentariu:");
+
+            if (text && text.trim() !== "") {
+                const comment = document.createElement("p");
+
+                comment.classList.add("post-comment");
+                comment.textContent = "Rareș: " + text.trim();
+
+                post.appendChild(comment);
+            }
+        }
+    });
+}
+const photoBtn = document.querySelector(".photo-btn");
+const postImage = document.querySelector("#post-image");
+const imagePreview = document.querySelector("#image-preview");
+
+if (photoBtn && postImage && imagePreview) {
+    photoBtn.addEventListener("click", function() {
+        postImage.click();
+    });
+
+    postImage.addEventListener("change", function() {
+        const file = postImage.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+                imagePreview.src = event.target.result;
+                imagePreview.hidden = false;
+            };
+
+            reader.readAsDataURL(file);
+        }
+    });
+}
+}
