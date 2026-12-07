@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoLink - Comunitate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="community-page">
+
+    <a href="index.html" class="back-home">Înapoi acasă</a>
+
+    <h1>Comunitate MotoLink</h1>
+    <p>Conectează-te cu alți motocicliști.</p>
+
+    <div class="community-container">
+
+        <div class="create-post">
+            <textarea id="post-content" placeholder="La ce traseu te gândești?"></textarea>
+
+            <div class="post-actions">
+                <input type="file" id="post-image" accept="image/*" hidden>
+                <img id="image-preview" hidden>
+                <button type="button" class="photo-btn">
+                    <i data-lucide="image"></i>
+                    Fotografie
+                </button>
+
+                <button type="button" class="publish-btn">
+                    <i data-lucide="send"></i>
+                    Publică
+                </button>
+            </div>
+        </div>
+
+        <div id="community-feed">
+
+            <div class="community-post">
+                <div class="post-header">
+                    <i data-lucide="circle-user-round"></i>
+                    <div>
+                        <h3>Alex Moto</h3>
+                        <span>Iași · Acum 20 de minute</span>
+                    </div>
+                </div>
+
+                <p>Cine vine weekendul acesta la o plimbare prin Cheile Bicazului? 🏍️</p>
+
+                <div class="post-interactions">
+                    <button type="button" class="like-btn">
+                        <i data-lucide="heart"></i>
+                        0
+                    </button>
+
+                    <button type="button" class="comment-btn">
+                        <i data-lucide="message-circle"></i>
+                        Comentează
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+
+</body>
+</html>
