@@ -23,6 +23,9 @@ public class RegisterRequest {
     @Size(min = 8, max = 72, message = "Parola trebuie sa aiba intre 8 si 72 de caractere")
     private String password;
 
+    // Bifa "Tine-ma minte" (optionala; lipsa = nebifata). Userul e logat automat dupa inregistrare.
+    private boolean rememberMe;
+
     public RegisterRequest() {
     }
 
@@ -48,5 +51,13 @@ public class RegisterRequest {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public boolean isRememberMe() {
+        return rememberMe;
+    }
+
+    public void setRememberMe(boolean rememberMe) {
+        this.rememberMe = rememberMe;
     }
 }
