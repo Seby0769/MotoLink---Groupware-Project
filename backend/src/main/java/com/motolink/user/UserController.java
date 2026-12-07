@@ -1,5 +1,6 @@
 package com.motolink.user;
 
+import com.motolink.security.CurrentUser;
 import com.motolink.user.dto.MyProfileResponse;
 import com.motolink.user.dto.PhotoResponse;
 import com.motolink.user.dto.PublicProfileResponse;
@@ -8,25 +9,23 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-// TEMPORAR: "cine sunt eu" vine din headerul X-User-Id.
-// La pasul Spring Security il inlocuim cu userul logat (din sesiune).
+// Toate endpoint-urile de aici cer login (vezi SecurityConfig).
+// @AuthenticationPrincipal ne da userul logat, luat de Spring Security din sesiune.
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
-
-    private static final String CURRENT_USER_HEADER = "X-User-Id";
 
     private final UserService userService;
 
@@ -37,14 +36,14 @@ public class UserController {
     // ---------- Profilul meu ----------
 
     @GetMapping("/me")
-    public MyProfileResponse getMyProfile(@RequestHeader(CURRENT_USER_HEADER) Long currentUserId) {
-        return userService.getMyProfile(currentUserId);
+    public MyProfileResponse getMyProfile(@AuthenticationPrincipal CurrentUser currentUser) {
+        return userService.getMyProfile(currentUser.getId());
     }
 
     @PutMapping("/me")
-    public MyProfileResponse updateMyProfile(@RequestHeader(CURRENT_USER_HEADER) Long currentUserId,
+    public MyProfileResponse updateMyProfile(@AuthenticationPrincipal CurrentUser currentUser,
                                              @Valid @RequestBody UpdateProfileRequest request) {
-        return userService.updateProfile(currentUserId, request);
+        return userService.updateProfile(currentUser.getId(), request);
     }
 
     // ---------- Profilul altcuiva ----------
@@ -59,15 +58,15 @@ public class UserController {
     // Formular multipart cu un camp "file" care contine imaginea
     @PutMapping(value = "/me/photo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void uploadMyPhoto(@RequestHeader(CURRENT_USER_HEADER) Long currentUserId,
+    public void uploadMyPhoto(@AuthenticationPrincipal CurrentUser currentUser,
                               @RequestParam("file") MultipartFile file) {
-        userService.uploadPhoto(currentUserId, file);
+        userService.uploadPhoto(currentUser.getId(), file);
     }
 
     @DeleteMapping("/me/photo")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteMyPhoto(@RequestHeader(CURRENT_USER_HEADER) Long currentUserId) {
-        userService.deletePhoto(currentUserId);
+    public void deleteMyPhoto(@AuthenticationPrincipal CurrentUser currentUser) {
+        userService.deletePhoto(currentUser.getId());
     }
 
     // Raspunsul este imaginea propriu-zisa, nu JSON: se poate folosi direct in <img src="...">

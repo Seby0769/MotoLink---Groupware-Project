@@ -9,9 +9,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -69,16 +72,34 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, "Valoare invalida pentru '" + ex.getName() + "'");
     }
 
-    // TEMPORAR: lipseste headerul X-User-Id (dispare odata cu login-ul)
-    @ExceptionHandler(MissingRequestHeaderException.class)
-    public ResponseEntity<ErrorResponse> handleMissingHeader(MissingRequestHeaderException ex) {
-        return build(HttpStatus.BAD_REQUEST, "Lipseste headerul " + ex.getHeaderName());
-    }
-
     // Fisier peste limita din application.properties (2 MB)
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ErrorResponse> handleMaxUpload(MaxUploadSizeExceededException ex) {
         return build(HttpStatus.BAD_REQUEST, "Imaginea poate avea cel mult 2 MB");
+    }
+
+    // ---------- Securitate (ajung aici si din SecurityConfig) ----------
+
+    // Login cu username/email sau parola gresite. Mesajul nu spune care dintre ele e gresit,
+    // ca sa nu se poata afla ce conturi exista.
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handleBadCredentials(BadCredentialsException ex) {
+        return build(HttpStatus.UNAUTHORIZED, "Username/email sau parola gresita");
+    }
+
+    // Cerere catre /api/** fara a fi logat
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorResponse> handleUnauthenticated(AuthenticationException ex) {
+        return build(HttpStatus.UNAUTHORIZED, "Trebuie sa fii autentificat");
+    }
+
+    // Token CSRF lipsa sau gresit (CsrfException e un tip de AccessDeniedException)
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex) {
+        if (ex instanceof CsrfException) {
+            return build(HttpStatus.FORBIDDEN, "Token CSRF lipsa sau invalid");
+        }
+        return build(HttpStatus.FORBIDDEN, "Nu ai acces la aceasta resursa");
     }
 
     // ---------- Orice alta eroare ----------
