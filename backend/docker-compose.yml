@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: motolink
+      POSTGRES_USER: motolink
+      POSTGRES_PASSWORD: motolink
+    ports:
+      - "5433:5432"
+    volumes:
+      - motolink-data:/var/lib/postgresql
+
+volumes:
+  motolink-data:
