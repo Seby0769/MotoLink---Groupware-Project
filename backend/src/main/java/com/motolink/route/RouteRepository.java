@@ -1,4 +1,6 @@
 package com.motolink.route;
 
-public class RouteRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface RouteRepository extends JpaRepository<Route, Long> {
 }
