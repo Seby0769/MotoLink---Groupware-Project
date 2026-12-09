@@ -1,4 +1,6 @@
 package com.motolink.spot;
 
-public class SpotRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface SpotRepository extends JpaRepository<Spot, Long> {
 }
