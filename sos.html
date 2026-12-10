@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoLink - SOS Urgență</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sos-page">
+
+    <a href="index.html" class="back-home">← Înapoi acasă</a>
+
+    <h1>SOS Urgență</h1>
+    <p>Solicită ajutor în cazul unei situații de urgență.</p>
+
+   <div class="sos-container">
+
+    <div class="sos-warning">
+        <i data-lucide="alert-triangle"></i>
+        <p>Folosește această funcție doar în situații reale de urgență.</p>
+    </div>
+
+    <h2>Ce s-a întâmplat?</h2>
+
+    <div class="incident-options">
+
+        <button type="button" class="incident-option" data-incident="Accident">
+            <i data-lucide="car-front"></i>
+            <span>Accident</span>
+        </button>
+
+        <button type="button" class="incident-option" data-incident="Defecțiune tehnică">
+            <i data-lucide="wrench"></i>
+            <span>Defecțiune tehnică</span>
+        </button>
+
+        <button type="button" class="incident-option" data-incident="Problemă medicală">
+            <i data-lucide="heart-pulse"></i>
+            <span>Problemă medicală</span>
+        </button>
+
+        <button type="button" class="incident-option" data-incident="Altă urgență">
+            <i data-lucide="alert-circle"></i>
+            <span>Altă urgență</span>
+        </button>
+
+    </div>
+
+    <div class="sos-location">
+        <i data-lucide="map-pin"></i>
+        <div>
+            <h3>Locația ta</h3>
+            <p id="sos-location-status">Locația GPS nu a fost identificată.</p>
+            <a id="sos-map-link" href="#" target="_blank" hidden>
+            Vezi locația pe hartă
+</a>
+        </div>
+    </div>
+
+    <button type="button" id="sos-button">
+        <i data-lucide="siren"></i>
+        SOLICITĂ AJUTOR
+    </button>
+
+    <a href="tel:112" class="call-112">
+        <i data-lucide="phone"></i>
+        Apelează 112
+    </a>
+
+</div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+
+</body>
+</html>

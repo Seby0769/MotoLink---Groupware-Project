@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoLink - Live Ride</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body class="live-ride-page">
+
+    <a href="index.html" class="back-home">← Înapoi acasă</a>
+
+    <main class="live-ride-container">
+
+        <div class="live-ride-header">
+            <h1>MotoLink – Live Ride</h1>
+            <span class="live-badge">LIVE</span>
+        </div>
+
+        <div class="ride-stats">
+
+            <div class="ride-stat">
+                <i data-lucide="timer"></i>
+                <h3>Cronometru</h3>
+                <p id="ride-timer">00:00:00</p>
+            </div>
+
+            <div class="ride-stat">
+                <i data-lucide="gauge"></i>
+                <h3>Viteză</h3>
+                <p id="ride-speed">0 km/h</p>
+            </div>
+
+            <div class="ride-stat">
+                <i data-lucide="route"></i>
+                <h3>Distanță</h3>
+                <p id="ride-distance">0,00 km</p>
+            </div>
+
+            <div class="ride-stat">
+                <i data-lucide="map-pin"></i>
+                <h3>GPS</h3>
+                <p id="ride-gps-status">Se verifică...</p>
+            </div>
+
+        </div>
+
+        <h2>Hartă cu traseul parcurs</h2>
+
+        <div id="live-ride-map"></div>
+
+        <div class="ride-message" id="ride-message">
+            Activează Live Ride din pagina principală pentru a începe.
+        </div>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
