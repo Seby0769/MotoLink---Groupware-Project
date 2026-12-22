@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoLink - Moto AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="moto-ai-page">
+
+    <a href="index.html" class="back-home">← Înapoi acasă</a>
+
+    <main class="ai-container">
+
+        <div class="ai-header">
+            <i data-lucide="bot"></i>
+            <h1>Moto AI</h1>
+            <p>Asistentul tău inteligent pentru motocicliști.</p>
+        </div>
+
+        <div class="ai-chat" id="ai-chat">
+
+            <div class="ai-welcome">
+                <i data-lucide="bot"></i>
+                <h2>Salut, motociclistule!</h2>
+                <p>Cu ce te pot ajuta astăzi?</p>
+            </div>
+
+            <div class="ai-suggestions">
+
+                <button type="button" class="ai-suggestion">
+                    <i data-lucide="route"></i>
+                    Recomandă-mi un traseu moto
+                </button>
+
+                <button type="button" class="ai-suggestion">
+                    <i data-lucide="map-pin"></i>
+                    Descoperă locuri interesante
+                </button>
+
+                <button type="button" class="ai-suggestion">
+                    <i data-lucide="wrench"></i>
+                    Sfaturi pentru motocicleta mea
+                </button>
+
+                <button type="button" class="ai-suggestion">
+                    <i data-lucide="cloud-sun"></i>
+                    Pregătirea unei călătorii
+                </button>
+
+            </div>
+
+            <div id="ai-messages"></div>
+
+        </div>
+
+        <form id="ai-form" class="ai-input-area">
+
+            <input
+                type="text"
+                id="ai-input"
+                placeholder="Întreabă Moto AI..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="ai-send" aria-label="Trimite mesajul">
+                <i data-lucide="send"></i>
+            </button>
+
+        </form>
+
+        <p class="ai-disclaimer">
+            Moto AI poate oferi recomandări orientative.
+        </p>
+
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>lucide.createIcons();</script>
+    <script src="script.js"></script>
+
+</body>
+</html>

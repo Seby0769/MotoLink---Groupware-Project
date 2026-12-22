@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -5,16 +6,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MotoLink - Hartă</title>
 
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="map-page">
 
-    <h1>Harta MotoLink</h1>
-    <p>Descoperă trasee și locații pentru motocicliști.</p>
+    <a href="index.html" class="back-home">← Înapoi acasă</a>
+
+    <h1>Hartă</h1>
+    <p>Toate traseele și locurile pentru motocicliști.</p>
+
+    <div class="map-filters">
+        <button type="button" class="map-filter active" data-filter="all">Toate</button>
+        <button type="button" class="map-filter" data-filter="twisty">Twisty</button>
+        <button type="button" class="map-filter" data-filter="scenic">Scenic</button>
+        <button type="button" class="map-filter" data-filter="parking">Cu parcare</button>
+    </div>
+
+    <div class="advanced-filters">
+
+        <h2>Filtrează traseele</h2>
+
+        <div class="filter-group">
+            <h3>Dificultate</h3>
+
+            <div class="filter-buttons">
+                <button type="button" class="difficulty-filter active" data-difficulty="all">Toate</button>
+                <button type="button" class="difficulty-filter" data-difficulty="incepator">Începător</button>
+                <button type="button" class="difficulty-filter" data-difficulty="mediu">Mediu</button>
+                <button type="button" class="difficulty-filter" data-difficulty="avansat">Avansat</button>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <h3>Distanță maximă: <span id="distance-value">150 km</span></h3>
+            <input type="range" id="distance-filter" min="10" max="150" value="150" step="10">
+        </div>
+
+        <div class="filter-group">
+            <h3>Starea asfaltului</h3>
+
+            <div class="filter-buttons">
+                <button type="button" class="road-filter active" data-road="all">Toate</button>
+                <button type="button" class="road-filter" data-road="bun">Bun</button>
+                <button type="button" class="road-filter" data-road="acceptabil">Acceptabil</button>
+                <button type="button" class="road-filter" data-road="dificil">Dificil</button>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <h3>Facilități disponibile</h3>
+
+            <label class="facility-option">
+                <input type="checkbox" value="parcare">
+                Parcare moto
+            </label>
+
+            <label class="facility-option">
+                <input type="checkbox" value="benzinarie">
+                Benzinărie
+            </label>
+
+            <label class="facility-option">
+                <input type="checkbox" value="cafenea">
+                Cafenea
+            </label>
+        </div>
+
+        <button type="button" id="apply-filters">
+            Arată trasee
+        </button>
+
+    </div>
 
     <div id="map"></div>
+
+   <div class="map-results">
+
+    <h2>Trasee disponibile</h2>
+
+    <p id="map-results-count">Descoperă traseele potrivite pentru tine.</p>
+
+    <div id="route-cards" class="route-cards">
+
+    </div>
+
+</div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
