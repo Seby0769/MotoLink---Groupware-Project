@@ -740,15 +740,19 @@ if (rideToggle) {
 
             startRideGPS();
 
-        } else {
+       } else {
 
-            rideState.active = false;
-            rideState.speed = 0;
+    rideState = getRideState();
+    rideState.active = false;
+    rideState.startedAt = null;
+    rideState.speed = 0;
+    rideState.lastPosition = null;
 
-            saveRideState(rideState);
+    saveRideState(rideState);
 
-            stopRideGPS();
-        }
+    stopRideGPS();
+    updateRideTimer();
+}
     });
 }
 
@@ -1048,43 +1052,7 @@ if (rideState.active) {
 }
 // MOTOLINK - SALVARE LIVE RIDE
 
-(function() {
 
-    const homeRideSwitch = document.querySelector(".ride-toggle");
-    const storageKey = "motolink-live-ride";
-
-    if (!homeRideSwitch) return;
-
-    const savedRide = JSON.parse(
-        localStorage.getItem(storageKey)
-    );
-
-    homeRideSwitch.checked = savedRide
-        ? savedRide.active
-        : false;
-
-    homeRideSwitch.addEventListener("change", function() {
-
-        const rideData = {
-            active: homeRideSwitch.checked,
-            startedAt: homeRideSwitch.checked
-                ? (savedRide?.startedAt || Date.now())
-                : null,
-            distance: savedRide?.distance || 0,
-            lastPosition: savedRide?.lastPosition || null,
-            path: savedRide?.path || [],
-            speed: savedRide?.speed || 0
-        };
-
-        localStorage.setItem(
-            storageKey,
-            JSON.stringify(rideData)
-        );
-
-        console.log("Live Ride salvat:", rideData);
-    });
-
-})();
 
 const aiForm = document.querySelector("#ai-form");
 const aiInput = document.querySelector("#ai-input");
