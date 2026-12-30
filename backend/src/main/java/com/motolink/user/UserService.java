@@ -1,6 +1,7 @@
 package com.motolink.user;
 
-import com.motolink.common.exception.BadRequestException;
+import com.motolink.common.ImageUtils;
+import com.motolink.common.TextUtils;
 import com.motolink.common.exception.ConflictException;
 import com.motolink.common.exception.NotFoundException;
 import com.motolink.user.dto.MyProfileResponse;
@@ -13,15 +14,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.Locale;
-import java.util.Set;
 
 @Service
 public class UserService {
-
-    private static final long MAX_PHOTO_SIZE = 2 * 1024 * 1024; // 2 MB
-    private static final Set<String> ALLOWED_PHOTO_TYPES = Set.of("image/jpeg", "image/png");
 
     private final UserRepository userRepository;
     private final UserPhotoRepository userPhotoRepository;
@@ -71,10 +67,10 @@ public class UserService {
     @Transactional
     public MyProfileResponse updateProfile(Long userId, UpdateProfileRequest request) {
         User user = findUser(userId);
-        user.setDisplayName(clean(request.getDisplayName()));
-        user.setMotorcycle(clean(request.getMotorcycle()));
-        user.setCity(clean(request.getCity()));
-        user.setBio(clean(request.getBio()));
+        user.setDisplayName(TextUtils.clean(request.getDisplayName()));
+        user.setMotorcycle(TextUtils.clean(request.getMotorcycle()));
+        user.setCity(TextUtils.clean(request.getCity()));
+        user.setBio(TextUtils.clean(request.getBio()));
         user.setExperienceLevel(request.getExperienceLevel());
         // Nu e nevoie de save(): in interiorul unei tranzactii, Hibernate salveaza
         // automat modificarile facute pe un obiect citit din baza.
@@ -85,22 +81,7 @@ public class UserService {
 
     @Transactional
     public void uploadPhoto(Long userId, MultipartFile file) {
-        if (file == null || file.isEmpty()) {
-            throw new BadRequestException("Fisierul este gol");
-        }
-        if (!ALLOWED_PHOTO_TYPES.contains(file.getContentType())) {
-            throw new BadRequestException("Sunt acceptate doar imagini JPEG si PNG");
-        }
-        if (file.getSize() > MAX_PHOTO_SIZE) {
-            throw new BadRequestException("Imaginea poate avea cel mult 2 MB");
-        }
-
-        byte[] data;
-        try {
-            data = file.getBytes();
-        } catch (IOException e) {
-            throw new BadRequestException("Fisierul nu a putut fi citit");
-        }
+        byte[] data = ImageUtils.readImage(file);
 
         User user = findUser(userId);
         UserPhoto photo = userPhotoRepository.findById(userId).orElse(null);
@@ -138,14 +119,6 @@ public class UserService {
     // Username si email: fara spatii la capete si cu litere mici ("Alex" == "alex")
     private static String normalize(String value) {
         return value.trim().toLowerCase(Locale.ROOT);
-    }
-
-    // Campuri de profil: fara spatii la capete; text gol -> null (valoare stearsa)
-    private static String clean(String value) {
-        if (value == null || value.isBlank()) {
-            return null;
-        }
-        return value.trim();
     }
 
     private static MyProfileResponse toMyProfile(User user) {

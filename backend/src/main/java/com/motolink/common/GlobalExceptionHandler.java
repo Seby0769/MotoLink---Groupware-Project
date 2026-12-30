@@ -5,6 +5,7 @@ import com.motolink.common.exception.ConflictException;
 import com.motolink.common.exception.NotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -45,6 +46,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ErrorResponse> handleBadRequest(BadRequestException ex) {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    // Baza de date a refuzat salvarea (ex. valoare unica trimisa de doua ori in acelasi moment)
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
+        log.warn("Constrangere incalcata in baza de date", ex);
+        return build(HttpStatus.CONFLICT, "Operatia intra in conflict cu datele existente");
     }
 
     // ---------- Erori produse de Spring cand datele primite sunt gresite ----------

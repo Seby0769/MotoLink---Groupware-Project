@@ -41,7 +41,7 @@ public class SecurityConfig {
                 // Cine are voie unde
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
-                        .requestMatchers("/api/**").authenticated()
+                        .requestMatchers("/api/**", "/ws").authenticated()
                         // Restul (paginile frontend-ului) este public
                         .anyRequest().permitAll())
 

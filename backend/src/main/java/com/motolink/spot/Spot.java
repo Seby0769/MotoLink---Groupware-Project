@@ -32,6 +32,9 @@ public class Spot {
         private Integer parkingTotal;
         private Integer parkingFree;
 
+        // Cand a fost actualizat ultima data numarul de locuri libere
+        private Instant parkingUpdatedAt;
+
         @Column(length = 50)
         private String parkingFee;
 
@@ -123,6 +126,14 @@ public class Spot {
 
     public void setParkingFree(Integer parkingFree) {
         this.parkingFree = parkingFree;
+    }
+
+    public Instant getParkingUpdatedAt() {
+        return parkingUpdatedAt;
+    }
+
+    public void setParkingUpdatedAt(Instant parkingUpdatedAt) {
+        this.parkingUpdatedAt = parkingUpdatedAt;
     }
 
     public String getParkingFee() {
