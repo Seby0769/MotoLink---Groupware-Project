@@ -5,6 +5,7 @@ import com.motolink.user.dto.MyProfileResponse;
 import com.motolink.user.dto.PhotoResponse;
 import com.motolink.user.dto.PublicProfileResponse;
 import com.motolink.user.dto.UpdateProfileRequest;
+import com.motolink.user.dto.UserStatsResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -28,9 +29,11 @@ import org.springframework.web.multipart.MultipartFile;
 public class UserController {
 
     private final UserService userService;
+    private final UserStatsService userStatsService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, UserStatsService userStatsService) {
         this.userService = userService;
+        this.userStatsService = userStatsService;
     }
 
     // ---------- Profilul meu ----------
@@ -44,6 +47,12 @@ public class UserController {
     public MyProfileResponse updateMyProfile(@AuthenticationPrincipal CurrentUser currentUser,
                                              @Valid @RequestBody UpdateProfileRequest request) {
         return userService.updateProfile(currentUser.getId(), request);
+    }
+
+    // Cifrele din pagina de profil: prieteni, trasee, favorite, curse, kilometri
+    @GetMapping("/me/stats")
+    public UserStatsResponse getMyStats(@AuthenticationPrincipal CurrentUser currentUser) {
+        return userStatsService.getStats(currentUser.getId());
     }
 
     // ---------- Profilul altcuiva ----------
