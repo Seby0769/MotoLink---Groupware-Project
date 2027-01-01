@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>Cont nou | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/auth.js"></script>
+</head>
+<body class="auth-page">
+  <main>
+    <div>
+      <h1>Creează un cont</h1>
+      <p>Prietenii te găsesc după username.</p>
+    </div>
+    <form class="form" data-action="register" data-next="profil.html">
+      <label class="field"><span>Username</span><input name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9._]+" title="Doar litere, cifre, punct și underscore" autocomplete="username" autocapitalize="none"></label>
+      <label class="field"><span>Email</span><input type="email" name="email" required maxlength="100" autocomplete="email"></label>
+      <label class="field"><span>Parolă (minimum 8 caractere)</span><input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password"></label>
+      <label class="check"><input type="checkbox" name="rememberMe" checked>Ține-mă minte</label>
+      <p class="form-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Creează contul</button>
+    </form>
+    <p>Ai deja cont? <a href="login.html">Intră în cont</a></p>
+  </main>
+</body>
+</html>

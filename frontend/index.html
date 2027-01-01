@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/home.js"></script>
+</head>
+<body data-tab="acasa">
+  <main class="wide">
+    <h1 id="greeting">Salut!</h1>
+
+    <section class="ride-card" id="ride-card" aria-labelledby="ride-title">
+      <img id="ride-photo" alt="">
+      <div class="ride-row">
+        <div>
+          <h2 id="ride-title">Live Ride</h2>
+          <p id="ride-status">Înregistrează cursa și arată-le prietenilor unde ești</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="ride-toggle" role="switch" aria-labelledby="ride-title">
+          <span></span>
+        </label>
+      </div>
+      <a href="live-ride.html" class="btn"><i data-lucide="map"></i>Vezi harta cursei</a>
+    </section>
+
+    <a href="sos.html" class="sos-card">
+      <i data-lucide="siren"></i>
+      <div><strong>SOS urgență</strong>Anunță-ți prietenii unde ești</div>
+      <i data-lucide="chevron-right"></i>
+    </a>
+
+    <nav class="tiles" aria-label="Secțiuni">
+      <a href="comunitate.html" class="card tile"><span class="tile-icon"><i data-lucide="users"></i></span>Comunitate</a>
+      <a href="locuri-favorite.html" class="card tile"><span class="tile-icon"><i data-lucide="heart"></i></span>Locuri favorite</a>
+      <a href="moto-ai.html" class="card tile"><span class="tile-icon"><i data-lucide="bot"></i></span>Moto AI</a>
+      <a href="incident.html" class="card tile"><span class="tile-icon"><i data-lucide="triangle-alert"></i></span>Raportează incident</a>
+    </nav>
+
+    <section>
+      <div class="section-head">
+        <h2>Unde mergem?</h2>
+        <a href="favorite.html">Vezi toate</a>
+      </div>
+      <div class="scroller" id="suggestions"></div>
+    </section>
+  </main>
+</body>
+</html>

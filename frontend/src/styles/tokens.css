@@ -1,0 +1,23 @@
+/* Variabilele din Design System (docs/assets/design-system). Foloseste-le in loc de culori scrise manual. */
+:root {
+  color-scheme: dark;
+
+  --primary: #e53935;
+  --primary-deep: #8f1412;
+  --primary-tint: rgb(229 57 53 / 0.14);
+  --bg: #0f0f10;
+  --surface: #1c1c1e;
+  --surface-2: #26262a;
+  --border: #2e2e33;
+  --text: #fff;
+  --muted: #a1a1aa;
+  --success: #22c55e;
+  --warning: #f5a524;
+
+  --radius: 16px;
+  --radius-small: 12px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --topbar: 56px;
+  --tabbar: calc(72px + env(safe-area-inset-bottom));
+  --font: 'Inter Variable', system-ui, sans-serif;
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>Descoperă locuri | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/favorite.js"></script>
+</head>
+<body data-tab="acasa">
+  <main class="wide">
+    <div class="page-title">
+      <a href="locuri-favorite.html" class="btn-icon" aria-label="Înapoi"><i data-lucide="arrow-left"></i></a>
+      <div>
+        <h1>Descoperă locuri</h1>
+        <p>Apasă pe inimă ca să le salvezi.</p>
+      </div>
+    </div>
+    <label class="search">
+      <i data-lucide="search"></i>
+      <span class="visually-hidden">Caută o locație</span>
+      <input type="search" id="search" placeholder="Caută o locație" autocomplete="off">
+    </label>
+    <div class="places" id="places"></div>
+    <div class="empty" id="empty" hidden><i data-lucide="search"></i><h2>Niciun loc găsit</h2><p>Încearcă alt nume sau alt oraș.</p></div>
+  </main>
+</body>
+</html>

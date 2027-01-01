@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>Raportează incident | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/incident.js"></script>
+</head>
+<body data-tab="acasa">
+  <main>
+    <div class="page-title">
+      <a href="index.html" class="btn-icon" aria-label="Înapoi"><i data-lucide="arrow-left"></i></a>
+      <div>
+        <h1>Raportează incident</h1>
+        <p>Ajută comunitatea să circule în siguranță.</p>
+      </div>
+    </div>
+    <form id="incident" class="form">
+      <fieldset>
+        <legend>Ce ai văzut?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="type" value="ACCIDENT" required><i data-lucide="car-front"></i>Accident rutier</label>
+          <label class="choice"><input type="radio" name="type" value="OBSTACLE"><i data-lucide="triangle-alert"></i>Obstacol pe drum</label>
+          <label class="choice"><input type="radio" name="type" value="ROAD_DAMAGE"><i data-lucide="construction"></i>Drum deteriorat</label>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>Descriere</span>
+        <textarea name="description" rows="4" maxlength="500" placeholder="Cât de periculos e? Pe ce sens de mers?"></textarea>
+      </label>
+      <div class="field">
+        <span>Unde este? Apasă pe hartă ca să muți semnul.</span>
+        <div id="map" class="map map-small"></div>
+      </div>
+      <p class="form-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Trimite raportarea</button>
+    </form>
+    <div class="empty" id="done" role="status" hidden>
+      <i data-lucide="check"></i>
+      <h2>Incident raportat</h2>
+      <p>Apare pe harta tuturor timp de 7 zile sau până îl marchezi rezolvat.</p>
+      <a class="btn btn-primary" id="see">Vezi pe hartă</a>
+      <button type="button" class="btn" id="again">Raportează altceva</button>
+    </div>
+  </main>
+</body>
+</html>

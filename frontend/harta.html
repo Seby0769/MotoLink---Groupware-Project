@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>Hartă | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/harta.js"></script>
+</head>
+<body data-tab="harta" class="map-page">
+  <main class="map-layout full">
+    <div class="map-tools">
+      <div class="chips" role="radiogroup" aria-label="Tip traseu">
+        <label class="chip"><input type="radio" name="type" value="all" checked>Toate</label>
+        <label class="chip"><input type="radio" name="type" value="TWISTY">Twisty</label>
+        <label class="chip"><input type="radio" name="type" value="SCENIC">Scenic</label>
+        <label class="chip"><input type="radio" name="type" value="FAST">Rapid</label>
+        <label class="chip"><input type="radio" name="type" value="OFFROAD">Offroad</label>
+      </div>
+      <button type="button" class="btn-icon" id="open-filters" aria-label="Filtre"><i data-lucide="sliders-horizontal"></i><span id="filter-count"></span></button>
+    </div>
+
+    <div class="map-wrap">
+      <div id="map" class="map"></div>
+      <button type="button" class="btn-icon" id="locate" aria-label="Arată locația mea"><i data-lucide="locate-fixed"></i></button>
+    </div>
+
+    <section class="results">
+      <h1>Trasee moto</h1>
+      <p id="count" role="status"></p>
+      <ul id="routes"></ul>
+      <div class="empty" id="empty" hidden><i data-lucide="route"></i><h2>Niciun traseu potrivit</h2><p>Renunță la unul dintre filtre.</p></div>
+    </section>
+  </main>
+
+  <dialog class="sheet" id="filter-sheet" aria-labelledby="filter-title">
+    <form id="filters" method="dialog">
+      <header>
+        <h2 id="filter-title">Filtrează traseele</h2>
+        <button type="reset" class="btn-ghost">Resetează</button>
+      </header>
+      <fieldset>
+        <legend>Dificultate</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="difficulty" value="all" checked>Toate</label>
+          <label class="chip"><input type="radio" name="difficulty" value="BEGINNER">Începător</label>
+          <label class="chip"><input type="radio" name="difficulty" value="INTERMEDIATE">Mediu</label>
+          <label class="chip"><input type="radio" name="difficulty" value="ADVANCED">Avansat</label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="range-head" for="distance">Distanță maximă <output id="distance-value">150 km</output></label>
+        <input type="range" id="distance" name="distance" min="10" max="150" value="150" step="10">
+      </div>
+      <fieldset>
+        <legend>Starea asfaltului</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="road" value="all" checked>Oricare</label>
+          <label class="chip"><input type="radio" name="road" value="GOOD">Bun</label>
+          <label class="chip"><input type="radio" name="road" value="ACCEPTABLE">Acceptabil</label>
+          <label class="chip"><input type="radio" name="road" value="POOR">Dificil</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Facilități</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="facilities" value="MOTO_PARKING"><i data-lucide="square-parking"></i>Parcare moto</label>
+          <label class="chip"><input type="checkbox" name="facilities" value="FUEL"><i data-lucide="fuel"></i>Benzinărie</label>
+          <label class="chip"><input type="checkbox" name="facilities" value="CAFE"><i data-lucide="coffee"></i>Cafenea</label>
+          <label class="chip"><input type="checkbox" name="facilities" value="TOILET"><i data-lucide="toilet"></i>Toaletă</label>
+        </div>
+      </fieldset>
+      <button type="submit" class="btn btn-primary" id="apply">Arată trasee</button>
+    </form>
+  </dialog>
+</body>
+</html>
