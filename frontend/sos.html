@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>SOS urgență | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/sos.js"></script>
+</head>
+<body data-tab="acasa">
+  <main>
+    <div class="page-title">
+      <a href="index.html" class="btn-icon" aria-label="Înapoi"><i data-lucide="arrow-left"></i></a>
+      <div>
+        <h1>SOS urgență</h1>
+        <p>Îți anunță prietenii și le arată unde ești.</p>
+      </div>
+    </div>
+    <fieldset>
+      <legend>Ce s-a întâmplat?</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="type" value="ACCIDENT"><i data-lucide="car-front"></i>Accident</label>
+        <label class="choice"><input type="radio" name="type" value="BREAKDOWN"><i data-lucide="wrench"></i>Defecțiune tehnică</label>
+        <label class="choice"><input type="radio" name="type" value="MEDICAL"><i data-lucide="heart-pulse"></i>Problemă medicală</label>
+        <label class="choice"><input type="radio" name="type" value="OTHER"><i data-lucide="circle-alert"></i>Altă urgență</label>
+      </div>
+    </fieldset>
+
+    <div class="sos-stage">
+      <button type="button" class="sos-button" id="sos" aria-describedby="sos-hint">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="47"/>
+          <circle class="fill" cx="50" cy="50" r="47" pathLength="100"/>
+        </svg>
+        SOS
+      </button>
+      <h2 id="sos-hint">Ține apăsat 3 secunde</h2>
+      <p>Ridică degetul oricând ca să anulezi.</p>
+    </div>
+
+    <div class="card location">
+      <span class="tile-icon"><i data-lucide="map-pin"></i></span>
+      <div>
+        <h3>Locația ta</h3>
+        <p id="location">Căutăm locația GPS…</p>
+        <a id="map-link" target="_blank" rel="noopener" hidden>Vezi pe hartă</a>
+      </div>
+    </div>
+
+    <a href="tel:112" class="btn btn-outline"><i data-lucide="phone"></i>Sună la 112</a>
+  </main>
+
+  <dialog class="fullscreen" id="countdown" aria-labelledby="countdown-title">
+    <div>
+      <p id="seconds" role="timer">3</p>
+      <h2 id="countdown-title">Urmează alerta SOS</h2>
+      <p>Ai apăsat din greșeală? Anulează acum.</p>
+      <button type="button" class="btn btn-light" id="cancel">Anulează</button>
+    </div>
+  </dialog>
+
+  <dialog class="fullscreen" id="result" aria-labelledby="result-title">
+    <div>
+      <h1 id="result-title"></h1>
+      <p id="result-text" role="status"></p>
+      <a href="tel:112" class="btn btn-primary"><i data-lucide="phone"></i>Sună la 112</a>
+      <div class="card info-list" id="people" hidden></div>
+      <button type="button" class="btn" id="retry"><i data-lucide="refresh-cw"></i>Încearcă din nou</button>
+      <button type="button" class="btn" id="close-alert"></button>
+    </div>
+  </dialog>
+</body>
+</html>

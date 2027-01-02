@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>Moto AI | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/moto-ai.js"></script>
+</head>
+<body data-tab="acasa">
+  <main class="ai">
+    <div class="page-title">
+      <a href="index.html" class="btn-icon" aria-label="Înapoi"><i data-lucide="arrow-left"></i></a>
+      <div>
+        <h1>Moto AI</h1>
+        <p>Asistentul tău pentru drum.</p>
+      </div>
+    </div>
+    <div class="ai-body">
+      <div class="ai-welcome" id="welcome">
+        <i data-lucide="bot"></i>
+        <h2>Cu ce te pot ajuta?</h2>
+        <p>Alege o idee sau scrie propria întrebare.</p>
+        <div class="suggestions">
+          <button type="button" class="card suggest"><i data-lucide="route"></i>Recomandă-mi un traseu moto</button>
+          <button type="button" class="card suggest"><i data-lucide="map-pin"></i>Descoperă locuri interesante</button>
+          <button type="button" class="card suggest"><i data-lucide="wrench"></i>Sfaturi pentru motocicleta mea</button>
+          <button type="button" class="card suggest"><i data-lucide="cloud-sun"></i>Pregătirea unei călătorii</button>
+        </div>
+      </div>
+      <div id="messages" role="log"></div>
+    </div>
+    <div class="ask">
+      <form id="ask">
+        <input id="question" placeholder="Întreabă Moto AI" aria-label="Întrebarea ta" autocomplete="off">
+        <button type="submit" class="btn-icon" aria-label="Trimite"><i data-lucide="send"></i></button>
+      </form>
+      <p>Recomandările sunt orientative.</p>
+    </div>
+  </main>
+</body>
+</html>

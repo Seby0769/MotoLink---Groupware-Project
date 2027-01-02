@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>Prieteni | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/prieteni.js"></script>
+</head>
+<body data-tab="prieteni">
+  <main>
+    <div class="page-title"><div><h1>Prieteni</h1><p>Conectează-te cu alți motocicliști.</p></div></div>
+
+    <section class="people">
+      <label class="search">
+        <i data-lucide="search"></i>
+        <span class="visually-hidden">Caută motocicliști</span>
+        <input type="search" id="search" placeholder="Caută după nume sau username" autocomplete="off">
+      </label>
+      <div class="people" id="results"></div>
+      <p class="meta" id="no-results" role="status" hidden>Nu am găsit pe nimeni cu acest nume.</p>
+    </section>
+
+    <section id="requests-section" hidden>
+      <div class="section-head"><h2>Cereri de prietenie</h2></div>
+      <div class="people" id="requests"></div>
+    </section>
+
+    <div class="people" id="friends"></div>
+
+    <section id="empty" hidden>
+      <div class="section-head"><h2>Nu ai încă prieteni aici</h2></div>
+      <div class="card info-list">
+        <div><span class="tile-icon"><i data-lucide="route"></i></span><span><strong>Vă vedeți pe hartă</strong>Când pornești Live Ride, prietenii știu pe unde ești.</span></div>
+        <div><span class="tile-icon"><i data-lucide="siren"></i></span><span><strong>Primesc alerta ta SOS</strong>Cu locația exactă, dacă ai nevoie de ajutor.</span></div>
+        <div><span class="tile-icon"><i data-lucide="shield"></i></span><span><strong>Tu alegi cine te vede</strong>Doar cei pe care i-ai acceptat.</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

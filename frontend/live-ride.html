@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>Live Ride | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/live-ride.js"></script>
+</head>
+<body data-tab="acasa" class="ride-page">
+  <main class="ride-layout full">
+    <div id="map" class="map"></div>
+
+    <div class="ride-top">
+      <div class="page-title">
+        <a href="index.html" class="btn-icon" aria-label="Înapoi"><i data-lucide="arrow-left"></i></a>
+        <div><h1>Live Ride</h1></div>
+        <span class="pill" id="pill" hidden>LIVE</span>
+      </div>
+      <div id="banner" role="status" hidden></div>
+    </div>
+
+    <section class="card ride-panel" aria-label="Cursa curentă">
+      <div class="stats ride-stats">
+        <div class="big"><strong id="speed">0</strong><span>km/h</span></div>
+        <div><strong id="distance">0,00</strong><span>km parcurși</span></div>
+        <div><strong id="time">00:00:00</strong><span>Timp</span></div>
+      </div>
+      <p id="hint">Prietenii tăi îți văd poziția pe hartă cât timp mergi.</p>
+      <button type="button" class="btn btn-primary" id="toggle">Pornește cursa</button>
+    </section>
+  </main>
+</body>
+</html>

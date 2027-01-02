@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>Comunitate | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/comunitate.js"></script>
+</head>
+<body data-tab="acasa">
+  <main>
+    <div class="page-title">
+      <a href="index.html" class="btn-icon" aria-label="Înapoi"><i data-lucide="arrow-left"></i></a>
+      <div>
+        <h1>Comunitate</h1>
+        <p>Pune la cale următoarea tură.</p>
+      </div>
+    </div>
+    <form class="card new-post" id="new-post">
+      <label for="text" class="visually-hidden">Postare nouă</label>
+      <textarea id="text" name="text" required rows="2" maxlength="1000" placeholder="La ce traseu te gândești?"></textarea>
+      <div id="preview" hidden>
+        <img alt="Fotografia aleasă">
+        <button type="button" class="btn-icon" id="remove-photo" aria-label="Scoate fotografia"><i data-lucide="x"></i></button>
+      </div>
+      <footer>
+        <label class="btn-ghost"><i data-lucide="image"></i>Fotografie<input type="file" id="photo" accept="image/*" class="visually-hidden"></label>
+        <button type="submit" class="btn btn-primary">Publică</button>
+      </footer>
+      <p class="form-error" role="alert"></p>
+    </form>
+    <div id="feed"></div>
+    <div class="empty" id="empty" hidden><i data-lucide="message-circle"></i><h2>Încă nu e nicio postare</h2><p>Propune tu prima tură.</p></div>
+    <button type="button" class="btn" id="more" hidden>Arată postări mai vechi</button>
+  </main>
+</body>
+</html>

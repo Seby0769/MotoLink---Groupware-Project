@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f10">
+  <title>Profil | MotoLink</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/pages/profil.js"></script>
+</head>
+<body data-tab="profil">
+  <main>
+    <div class="profile-head">
+      <label class="photo-button">
+        <span id="avatar"></span>
+        <span class="photo-badge"><i data-lucide="camera"></i></span>
+        <span class="visually-hidden">Schimbă poza de profil</span>
+        <input type="file" id="photo" accept="image/*" class="visually-hidden">
+      </label>
+      <div>
+        <h1 id="name"></h1>
+        <p id="username"></p>
+        <p id="city"></p>
+      </div>
+      <button type="button" class="btn-icon" id="open-edit" aria-label="Editează profilul"><i data-lucide="pencil"></i></button>
+    </div>
+    <p class="bio" id="bio"></p>
+
+    <div class="card stats profile-stats">
+      <div><strong id="friends">–</strong><span>Prieteni</span></div>
+      <div><strong id="rides">–</strong><span>Curse</span></div>
+      <div><strong id="km">–</strong><span>Kilometri</span></div>
+      <div><strong id="favorites">–</strong><span>Favorite</span></div>
+    </div>
+
+    <section>
+      <div class="section-head"><h2>Motocicleta mea</h2></div>
+      <div class="card moto">
+        <svg viewBox="0 0 360 150" preserveAspectRatio="xMaxYMid meet" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="170" cy="104" r="27"/><circle cx="170" cy="104" r="8"/>
+          <circle cx="300" cy="104" r="27"/><circle cx="300" cy="104" r="8"/>
+          <path d="M170 104l44-14h34l24-34 28 48M272 56l-8-16h-14M272 56l12-6"/>
+          <path d="M262 62c-14-10-34-10-46 2l-50-10 12 14 34 8h34z" fill="#fff" fill-opacity=".12"/>
+          <path d="M214 90l6 18h26l8-18M200 112h-36"/>
+        </svg>
+        <div><h3 id="motorcycle"></h3><p class="meta" id="level"></p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Contacte de urgență</h2>
+        <button type="button" class="btn-ghost" id="open-contact"><i data-lucide="plus"></i>Adaugă</button>
+      </div>
+      <p class="section-text">După un SOS le poți suna dintr-o apăsare.</p>
+      <div class="card info-list" id="contacts" hidden></div>
+    </section>
+
+    <a href="locuri-favorite.html" class="btn"><i data-lucide="heart"></i>Locurile mele favorite</a>
+    <button type="button" class="btn" id="logout"><i data-lucide="log-out"></i>Ieși din cont</button>
+  </main>
+
+  <dialog class="sheet" id="edit" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <header>
+        <h2 id="edit-title">Editează profilul</h2>
+        <button type="button" class="btn-icon" id="close-edit" aria-label="Închide"><i data-lucide="x"></i></button>
+      </header>
+      <label class="field"><span>Nume afișat</span><input name="displayName" maxlength="50" autocomplete="name"></label>
+      <label class="field"><span>Motocicletă</span><input name="motorcycle" maxlength="50"></label>
+      <label class="field"><span>Oraș</span><input name="city" maxlength="50"></label>
+      <label class="field"><span>Despre tine</span><textarea name="bio" maxlength="300" rows="3"></textarea></label>
+      <label class="field"><span>Experiență</span>
+        <select name="experienceLevel">
+          <option value="">Nu spun</option>
+          <option value="BEGINNER">Începător</option>
+          <option value="INTERMEDIATE">Mediu</option>
+          <option value="ADVANCED">Avansat</option>
+        </select>
+      </label>
+      <p class="form-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Salvează</button>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="contact" aria-labelledby="contact-title">
+    <form id="contact-form">
+      <header>
+        <h2 id="contact-title">Contact de urgență</h2>
+        <button type="button" class="btn-icon" id="close-contact" aria-label="Închide"><i data-lucide="x"></i></button>
+      </header>
+      <label class="field"><span>Nume</span><input name="name" required maxlength="50"></label>
+      <label class="field"><span>Telefon</span><input type="tel" name="phone" required maxlength="20" inputmode="tel"></label>
+      <label class="field"><span>Relație (opțional)</span><input name="relation" maxlength="30" placeholder="Ex. soție, frate"></label>
+      <p class="form-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">Salvează contactul</button>
+    </form>
+  </dialog>
+</body>
+</html>
